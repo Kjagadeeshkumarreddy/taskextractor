@@ -1,0 +1,61 @@
+{
+  "meeting_id": "meeting-001",
+  "project_id": "project-alpha",
+  "meeting_date": "2026-06-25",
+  "team_members": [
+    { "id": "user-1", "name": "Rahul Sharma" },
+    { "id": "user-2", "name": "Priya Patel" },
+    { "id": "user-3", "name": "Dev Kumar" },
+    { "id": "user-4", "name": "Anita Singh" }
+  ],
+  "transcript": [
+    {
+      "speaker": "Manager",
+      "text": "Alright team, let's go over the sprint tasks. We need the login page done before the sprint ends.",
+      "start_time": "00:01:10",
+      "end_time": "00:01:20"
+    },
+    {
+      "speaker": "Rahul",
+      "text": "I can handle the login page. I'll have it done by Friday.",
+      "start_time": "00:01:22",
+      "end_time": "00:01:28"
+    },
+    {
+      "speaker": "Manager",
+      "text": "Great. Also, someone needs to own the API integration for the payment gateway.",
+      "start_time": "00:02:05",
+      "end_time": "00:02:15"
+    },
+    {
+      "speaker": "Dev",
+      "text": "I'll take the API integration. But it depends on Rahul finishing the auth module first.",
+      "start_time": "00:02:18",
+      "end_time": "00:02:28"
+    },
+    {
+      "speaker": "Manager",
+      "text": "Priya, can you write the unit tests for the user module?",
+      "start_time": "00:03:00",
+      "end_time": "00:03:08"
+    },
+    {
+      "speaker": "Priya",
+      "text": "Sure, I'll get those done by next Wednesday.",
+      "start_time": "00:03:10",
+      "end_time": "00:03:15"
+    },
+    {
+      "speaker": "Manager",
+      "text": "Anita, please update the project documentation. It's high priority.",
+      "start_time": "00:04:00",
+      "end_time": "00:04:10"
+    },
+    {
+      "speaker": "Anita",
+      "text": "On it. I'll finish by end of the week.",
+      "start_time": "00:04:12",
+      "end_time": "00:04:18"
+    }
+  ]
+}

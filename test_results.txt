@@ -1,0 +1,35 @@
+C:\projects\claude\venv\Lib\site-packages\pytest_asyncio\plugin.py:208: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.0, pytest-8.3.0, pluggy-1.6.0
+rootdir: C:\projects\claude\task extraction
+plugins: anyio-4.14.1, asyncio-0.24.0
+asyncio: mode=Mode.STRICT, default_loop_scope=None
+collected 36 items
+
+tests\test_api.py ......                                                 [ 16%]
+tests\test_postprocessor.py ........................                     [ 83%]
+tests\test_preprocessor.py ......                                        [100%]
+
+============================== warnings summary ===============================
+app\main.py:46
+  C:\projects\claude\task extraction\app\main.py:46: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+venv\Lib\site-packages\fastapi\applications.py:4495
+  C:\projects\claude\task extraction\venv\Lib\site-packages\fastapi\applications.py:4495: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 36 passed, 2 warnings in 1.57s ========================
