@@ -55,10 +55,13 @@ app.add_middleware(
 
 @app.on_event("startup")
 def on_startup():
-    """Create database tables on startup."""
+    """Create database tables on startup (if DB is configured)."""
     logger.info("Creating database tables if they don't exist...")
-    create_tables()
-    logger.info("Database tables ready.")
+    try:
+        create_tables()
+        logger.info("Database tables ready.")
+    except Exception as e:
+        logger.warning("Database initialization skipped: %s", e)
 
 
 # ── Endpoint ───────────────────────────────────────────────────────────────────
@@ -157,19 +160,22 @@ def extract_tasks(
     )
 
     # ── Step 5: Store ─────────────────────────────────────────────────────
-    try:
-        store_draft_tasks(
-            db=db,
-            meeting_id=meeting_id,
-            project_id=payload.project_id,
-            tasks=processed_tasks,
-        )
-    except Exception as e:
-        logger.error("Failed to store draft tasks: %s", str(e))
-        raise HTTPException(
-            status_code=500,
-            detail=f"Failed to store draft tasks: {str(e)}",
-        )
+    if db is not None:
+        try:
+            store_draft_tasks(
+                db=db,
+                meeting_id=meeting_id,
+                project_id=payload.project_id,
+                tasks=processed_tasks,
+            )
+        except Exception as e:
+            logger.error("Failed to store draft tasks: %s", str(e))
+            raise HTTPException(
+                status_code=500,
+                detail=f"Failed to store draft tasks: {str(e)}",
+            )
+    else:
+        logger.info("No database configured — skipping task storage.")
 
     # ── Build response ────────────────────────────────────────────────────
     output = TaskExtractionOutput(

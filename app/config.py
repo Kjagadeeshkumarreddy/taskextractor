@@ -14,8 +14,8 @@ class Settings(BaseSettings):
     MODEL_NAME: str = "llama-3.1-8b-instant"
     MODEL_TEMPERATURE: float = 0.1
 
-    # Database
-    DATABASE_URL: str
+    # Database (optional — service works without it, just won't persist results)
+    DATABASE_URL: str = ""
 
     # Limits
     MAX_TRANSCRIPT_CHARS: int = 50_000
